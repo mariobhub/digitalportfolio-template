@@ -1,0 +1,11 @@
+<section id="contact" class="py-12 bg-bg border-t border-border-primary">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    {{ with site.GetPage "contact" }}
+    <h2 class="text-3xl font-bold mb-4 font-heading text-text-primary">{{ .Title }}</h2>
+    <p class="text-lg mb-6 text-text-secondary">{{ .Params.intro }}</p>
+    {{ end }}
+    {{ with site.Params.email }}
+    <a href="mailto:{{ . }}" class="text-lg text-text-primary underline">{{ . }}</a>
+    {{ end }}
+  </div>
+</section>
