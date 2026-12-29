@@ -27,4 +27,37 @@ the same names as GitHub Actions variables.
 
 ## Getting started
 
-Coming soon.
+## First-time setup (If you prefer the state in S3)
+
+The bucket can't store its own state until it exists, so it is created with
+local state first, then the state is moved in.
+
+1. Copy `.env.example` to `.env` in the top folder and fill it in. Load it:
+
+   ```
+   # bash
+   set -a && source "$(git rev-parse --show-toplevel)/.env" && set +a
+   ```
+
+2. Create the bucket with local state:
+
+   ```
+   cd infra/terraform/state
+   mv backend.tf backend.tf.off
+   terraform init
+   terraform validate
+   terraform plan
+   terraform apply
+   ```
+
+3. Move the state into the bucket:
+
+   ```
+   mv backend.tf.off backend.tf
+   terraform init -migrate-state \
+     -backend-config="bucket=$TF_VAR_state_bucket_name" \
+     -backend-config="region=$TF_VAR_aws_region"
+   ```
+
+4. Check that `terraform plan` says `No changes`, then delete the local
+   `terraform.tfstate` files.
