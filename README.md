@@ -7,21 +7,23 @@ starting point for your own portfolio site.
 
 ## Built with
 
-- [Hugo](https://gohugo.io/): builds the site
+- [Hugo](https://gohugo.io/) : builds the site
 - AWS S3 and CloudFront: host and serve it
 - Terraform: creates the AWS resources
-- GitHub Actions: checks, builds and deploys. Uses GitHub-hosted runners by
-  default; a self-hosted runner is optional for private copies.
+- GitHub Actions: checks, builds and deploys. A self-hosted runner is optional for private copies.
 
 ## Variables
 
-Placeholders for now. Never commit real values.
+### Terraform
+
+Copy `.env.example` to `.env`, fill in your values, and load it into your
+terminal before running Terraform. If you run Terraform in a pipeline, set
+the same names as GitHub Actions variables.
 
 | Variable | Purpose | Example |
 | --- | --- | --- |
-| `AWS_REGION` | AWS region for the site bucket | `ap-southeast-2` |
-| `DOMAIN_NAME` | Address of the site | `portfolio.example.com` |
-| `RUNNER_LABEL` | Runner that GitHub Actions uses | `ubuntu-latest` |
+| `TF_VAR_aws_region` | AWS region for the resources | `ap-southeast-2` |
+| `TF_VAR_state_bucket_name` | Globally unique name for the Terraform state bucket | `my-state-bucket` |
 
 ## Getting started
 
