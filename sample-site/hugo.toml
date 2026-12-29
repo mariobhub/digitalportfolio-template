@@ -1,0 +1,17 @@
+baseURL = "https://portfolio.example.com/"
+locale = "en-au"
+title = "Sample Person"
+theme = "careercanvas"
+
+[params]
+  name = "Sample Person"
+  firstName = "Sample"
+  lastName = "Person"
+  tagline = "Systems Administrator"
+  hero_description = "A made-up person for this sample site."
+  email = "sample@example.com"
+  hero_location = "Sampleville"
+  description = "Sample portfolio site"
+
+  [params.pexels]
+    queries = ["none"] # required by the theme, not used

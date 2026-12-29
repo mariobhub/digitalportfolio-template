@@ -27,7 +27,7 @@ the same names as GitHub Actions variables.
 
 ## Getting started
 
-## First-time setup (If you prefer the state in S3)
+## First-time setup. (If you prefer the state in S3)
 
 The bucket can't store its own state until it exists, so it is created with
 local state first, then the state is moved in.
