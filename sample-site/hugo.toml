@@ -1,11 +1,11 @@
 baseURL = "https://portfolio.example.com/"
 locale = "en-au"
-title = "Mario Sample"
+title = "Sample"
 theme = "careercanvas"
 
 [params]
   name = "Mario Sample"
-  firstName = "Mario"
+  firstName = "Sample"
   lastName = "Sample"
   tagline = "Systems Administrator"
   hero_description = "A made-up data for this sample site."
